@@ -1,6 +1,27 @@
 import os
 import subprocess
 
+from google.genai import types
+
+#This is used for AI API
+schema_run_python_file : types.FunctionDeclaration = types.FunctionDeclaration(
+    name="run_python_file",
+    description="Runs the python file with some arguments",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="A relative path to the python file from the working directory, that we want to run.",
+            ),
+            "args=": types.Schema(
+                type=types.Type.STRING,
+                description="The additional arguments what we want use to run the python script.",
+            ),
+        },
+    ),
+)
+
 def run_python_file(working_directory, file_path, args=[]) -> str:
     abs_working_dir : str = os.path.abspath(working_directory)
     abs_file_path = os.path.abspath(os.path.join(abs_working_dir, file_path))
